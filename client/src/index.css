@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.5s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* Card Styles */
+.card {
+  @apply bg-white rounded-2xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 border border-gray-100;
+}
+
+.card-hover {
+  @apply transform hover:scale-105 transition-all duration-300 cursor-pointer;
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg hover:from-blue-600 hover:to-blue-700 transform hover:scale-105 active:scale-95 text-base;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-gradient-to-r from-purple-500 to-purple-600 text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg hover:from-purple-600 hover:to-purple-700 transform hover:scale-105 active:scale-95 text-base;
+}
+
+.btn-danger {
+  @apply px-6 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg hover:from-red-600 hover:to-red-700 transform hover:scale-105 active:scale-95 text-base;
+}
+
+.btn-success {
+  @apply px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg hover:from-green-600 hover:to-green-700 transform hover:scale-105 active:scale-95 text-base;
+}
+
+/* Input Styles */
+.input-field {
+  @apply w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition-all duration-300 font-semibold text-gray-800;
+}
+
+.input-field::placeholder {
+  @apply text-gray-500 font-medium;
+}
+
+/* Select Styles */
+.select-field {
+  @apply w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition-all duration-300 font-semibold text-gray-800 bg-white;
+}
+
+/* Glass effect for cards */
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/30;
+}
+
+/* Professional gradients */
+.gradient-primary {
+  @apply bg-gradient-to-br from-yellow-400 via-yellow-300 to-orange-300;
+}
+
+.gradient-dark {
+  @apply bg-gradient-to-br from-gray-800 to-gray-900;
+}
