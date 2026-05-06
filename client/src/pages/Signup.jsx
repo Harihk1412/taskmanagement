@@ -1,7 +1,38 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import instance from '../api/axios';
 
 export default function Signup() {
+  const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!formData.name || !formData.email || !formData.password) {
+      toast.error('All fields are required');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await instance.post('/auth/signup', formData);
+      toast.success('Account created successfully');
+      localStorage.setItem('token', response.data.token);
+      navigate('/dashboard');
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Signup failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#090a0f] text-slate-200 flex items-center justify-center px-4 relative overflow-hidden selection:bg-cyan-500/30">
       
@@ -31,7 +62,7 @@ export default function Signup() {
         </div>
 
         {/* Signup Form */}
-        <form className="space-y-4" action="#" method="POST">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           
           {/* Full Name */}
           <div>
@@ -44,6 +75,8 @@ export default function Signup() {
                 name="name"
                 type="text"
                 required
+                value={formData.name}
+                onChange={handleChange}
                 className="w-full px-4 py-3.5 bg-[#161a25]/60 border border-white/[0.06] rounded-2xl text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500/50 hover:border-white/[0.12] hover:bg-[#1a1e2c]/50 transition-all duration-300"
                 placeholder="John Doe"
               />
@@ -61,6 +94,8 @@ export default function Signup() {
                 name="email"
                 type="email"
                 required
+                value={formData.email}
+                onChange={handleChange}
                 className="w-full px-4 py-3.5 bg-[#161a25]/60 border border-white/[0.06] rounded-2xl text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500/50 hover:border-white/[0.12] hover:bg-[#1a1e2c]/50 transition-all duration-300"
                 placeholder="name@company.com"
               />
@@ -78,6 +113,8 @@ export default function Signup() {
                 name="password"
                 type="password"
                 required
+                value={formData.password}
+                onChange={handleChange}
                 className="w-full px-4 py-3.5 bg-[#161a25]/60 border border-white/[0.06] rounded-2xl text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500/50 hover:border-white/[0.12] hover:bg-[#1a1e2c]/50 transition-all duration-300"
                 placeholder="••••••••"
               />
@@ -86,9 +123,10 @@ export default function Signup() {
 
           <button
             type="submit"
-            className="w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-400 hover:brightness-110 hover:shadow-[0_0_30px_rgba(6,182,212,0.35)] active:scale-[0.99] transition-all duration-300 mt-2"
+            disabled={loading}
+            className="w-full py-3.5 px-4 rounded-2xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-400 hover:brightness-110 hover:shadow-[0_0_30px_rgba(6,182,212,0.35)] active:scale-[0.99] transition-all duration-300 mt-2 disabled:opacity-50"
           >
-            Sign Up
+            {loading ? 'Creating Account...' : 'Sign Up'}
           </button>
         </form>
 
